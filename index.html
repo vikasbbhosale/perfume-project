@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAQAHOMEDECOR - Luxury Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+<!-- CART SIDEBAR OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping Cart">
+  <div class="cart-header">
+    <h3><i class="fa-solid fa-bag-shopping"></i> Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p>Your cart is empty</p>
+      <span>Add some luxury to your life</span>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn btn-full">Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</aside>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="wrap">
+    <div class="topbar">
+      <div><i class="fa-solid fa-truck-fast"></i> Free Shipping above ₹999</div>
+      <div class="links">
+        <a href="#">Store</a>
+        <a href="#">Track Order</a>
+      </div>
+    </div>
+
+    <nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="logo">SAQAHOMEDECOR</div>
+      <div class="search" id="searchBar">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Search Perfumes &amp; Wooden Decor" />
+      </div>
+      <div class="nav-icons">
+        <button class="icon-btn" aria-label="Account"><i class="fa-regular fa-user"></i></button>
+        <button class="icon-btn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+        <button class="icon-btn cart-btn" id="cartBtn" onclick="openCart()" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="menu" id="mobileMenu">
+      <a href="#perfumes" onclick="closeMobileMenu()">Perfumes</a>
+      <a href="#wooden" onclick="closeMobileMenu()">Wood Decor</a>
+      <a href="#portfolio" onclick="closeMobileMenu()">Gallery</a>
+      <a href="#testimonials" onclick="closeMobileMenu()">Testimonials</a>
+      <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero Banner">
+  <video autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-wooden-table-and-glowing-lights-9714/1080p.mp4" type="video/mp4" />
+  </video>
+  <div class="overlay"></div>
+  <div class="hero-content wrap">
+    <div class="kicker"><i class="fa-solid fa-star"></i> Premiums Collection 2026</div>
+    <h1>Crafted Luxury For<br>Modern Living</h1>
+    <p>Luxury perfumes paired with handcrafted wooden collections—designed to elevate every space you live in.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#perfumes"><span>Explore Collection</span> <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn btn-outline" href="#story"><span>Our Story</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><strong>2,000+</strong><span>Happy Customers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>150+</strong><span>Unique Fragrances</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>50+</strong><span>Wood Decor Pieces</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4.9 ★</strong><span>Average Rating</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PERFUME COLLECTION -->
+<section id="perfumes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Signature Scents</div>
+        <h2 class="section-title">Luxury Perfume Collection</h2>
+        <p class="section-sub">A curated range of signature scents—warm, refined, and unmistakably modern.</p>
+      </div>
+    </div>
+
+    <div class="products-grid" id="perfumeGrid">
+
+      <!-- Always visible: 4 cards -->
+      <div class="product-card" data-name="Aurum Oud" data-price="2999">
+        <div class="product-badge">Bestseller</div>
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 03.22.29.jpeg" alt="Aurum Oud" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Oud &amp; Amber</div>
+          <h3 class="product-name">Aurum Oud</h3>
+          <div class="product-rating">★★★★★ <span>(128)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹2,999</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Amber Gold" data-price="2499">
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 03.22.29 (1).jpeg" alt="Amber Gold" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Floral &amp; Warm</div>
+          <h3 class="product-name">Amber Gold</h3>
+          <div class="product-rating">★★★★★ <span>(95)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹2,499</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Black Musk" data-price="3299">
+        <div class="product-badge new">New</div>
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 03.22.29 (1) copy.jpeg" alt="Black Musk" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Musk &amp; Dark</div>
+          <h3 class="product-name">Black Musk</h3>
+          <div class="product-rating">★★★★☆ <span>(67)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹3,299</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Rose Noir" data-price="2799">
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 03.22.30.jpeg" alt="Rose Noir" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Rose &amp; Noir</div>
+          <h3 class="product-name">Rose Noir</h3>
+          <div class="product-rating">★★★★★ <span>(112)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹2,799</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden extra perfume cards — shown on View All -->
+      <div class="product-card perfume-extra" data-name="Cedar Smoke" data-price="3499">
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.36.jpeg" alt="Cedar Smoke" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Woody &amp; Smoke</div>
+          <h3 class="product-name">Cedar Smoke</h3>
+          <div class="product-rating">★★★★★ <span>(84)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹3,499</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card perfume-extra" data-name="Velvet Oud" data-price="4199">
+        <div class="product-badge">Premium</div>
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.37.jpeg" alt="Velvet Oud" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Oud &amp; Velvet</div>
+          <h3 class="product-name">Velvet Oud</h3>
+          <div class="product-rating">★★★★★ <span>(61)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹4,199</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card perfume-extra" data-name="Saffron Mist" data-price="2899">
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.37 (1).jpeg" alt="Saffron Mist" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Saffron &amp; Musk</div>
+          <h3 class="product-name">Saffron Mist</h3>
+          <div class="product-rating">★★★★☆ <span>(49)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹2,899</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card perfume-extra" data-name="Patchouli Noir" data-price="3199">
+        <div class="product-img real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.37 (2).jpeg" alt="Patchouli Noir" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Patchouli &amp; Dark</div>
+          <h3 class="product-name">Patchouli Noir</h3>
+          <div class="product-rating">★★★★★ <span>(73)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹3,199</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- View All Button for Perfumes — expands inline below -->
+    <div class="view-all-wrap" style="margin-top:32px">
+      <button class="btn btn-outline view-all-btn" id="perfumeViewAllBtn" onclick="togglePerfume()">
+        <i class="fa-solid fa-grid-2" id="perfumeViewAllIcon"></i>
+        <span id="perfumeViewAllText">View All Perfumes</span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="story" class="story-section">
+  <div class="wrap">
+    <div class="story">
+      <div class="story-img">
+        <img src="image.png" alt="Luxury brand imagery" />
+        <div class="story-img-tag"><i class="fa-solid fa-award"></i> Est. 2020</div>
+      </div>
+      <div class="story-text">
+        <div class="section-tag">Our Story</div>
+        <h2>Editorial craftsmanship,<br>modern elegance.</h2>
+        <p>LUXWOOD blends premium fragrance notes with artisan woodwork—bringing warmth, depth, and a calm presence to your everyday spaces.</p>
+        <div class="bullets">
+          <div class="bullet"><i class="fa-solid fa-check"></i><span>Signature perfume blends crafted for lasting projection.</span></div>
+          <div class="bullet"><i class="fa-solid fa-check"></i><span>Hand-finished wooden decor made to feel timeless.</span></div>
+          <div class="bullet"><i class="fa-solid fa-check"></i><span>Every piece is curated—luxury you can see and feel.</span></div>
+        </div>
+        <a class="btn" href="#perfumes"><span>Shop Now</span> <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WOODEN COLLECTION -->
+<section id="wooden">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Handcrafted</div>
+        <h2 class="section-title">Wooden Collection</h2>
+        <p class="section-sub">Handmade decor designed to complement the beauty of your fragrance rituals.</p>
+      </div>
+    </div>
+
+    <div class="editorial-banner">
+      <div class="editorial-text">
+        <h2>Bring Nature Home</h2>
+        <p>Artisan-made wooden pieces crafted for texture, character, and a refined glow. Each piece tells a story of skilled hands and natural beauty.</p>
+        <a class="btn btn-outline" href="#portfolio"><span>View Gallery</span></a>
+      </div>
+      <div class="editorial-icon"><i class="fa-solid fa-tree"></i></div>
+    </div>
+
+    <!-- First 3 always visible -->
+    <div class="products-grid three-col" id="woodenGrid">
+
+      <div class="product-card" data-name="Wood Lamp" data-price="4999">
+        <div class="product-badge">Premium</div>
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.36.jpeg" alt="Wood Lamp" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Lighting</div>
+          <h3 class="product-name">Wood Lamp</h3>
+          <div class="product-rating">★★★★★ <span>(44)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹4,999</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Wood Bowl" data-price="1899">
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.37.jpeg" alt="Wood Bowl" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Tableware</div>
+          <h3 class="product-name">Wood Bowl</h3>
+          <div class="product-rating">★★★★☆ <span>(31)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹1,899</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="Wood Vase" data-price="2599">
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.37 (1).jpeg" alt="Wood Vase" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Decor</div>
+          <h3 class="product-name">Wood Vase</h3>
+          <div class="product-rating">★★★★★ <span>(58)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹2,599</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra 4 cards — hidden by default -->
+      <div class="product-card wooden-extra" data-name="Wood Frame" data-price="3199">
+        <div class="product-badge new">New</div>
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.37 (2).jpeg" alt="Wood Frame" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Wall Decor</div>
+          <h3 class="product-name">Wood Frame</h3>
+          <div class="product-rating">★★★★★ <span>(22)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹3,199</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card wooden-extra" data-name="Wood Tray" data-price="1499">
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.39.jpeg" alt="Wood Tray" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Organizer</div>
+          <h3 class="product-name">Wood Tray</h3>
+          <div class="product-rating">★★★★☆ <span>(19)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹1,499</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card wooden-extra" data-name="Wood Shelf" data-price="5499">
+        <div class="product-badge">Bestseller</div>
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.40.jpeg" alt="Wood Shelf" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Furniture</div>
+          <h3 class="product-name">Wood Shelf</h3>
+          <div class="product-rating">★★★★★ <span>(37)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹5,499</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card wooden-extra" data-name="Wood Clock" data-price="2299">
+        <div class="product-img tall real-img">
+          <img src="WhatsApp Image 2026-07-20 at 01.26.40 (1).jpeg" alt="Wood Clock" />
+          <div class="product-actions">
+            <button class="wish-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Timepiece</div>
+          <h3 class="product-name">Wood Clock</h3>
+          <div class="product-rating">★★★★★ <span>(51)</span></div>
+          <div class="product-footer">
+            <div class="product-price">₹2,299</div>
+            <button class="add-cart-btn" onclick="addToCart(this)"><i class="fa-solid fa-plus"></i> Add</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- View All Button -->
+    <div class="view-all-wrap" style="margin-top:32px">
+      <button class="btn btn-outline view-all-btn" id="woodenViewAllBtn" onclick="toggleWooden()">
+        <i class="fa-solid fa-grid-2" id="woodenViewAllIcon"></i>
+        <span id="woodenViewAllText">View All Products</span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO GALLERY with VIEW ALL -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">Our Work</div>
+        <h2 class="section-title">Portfolio Gallery</h2>
+        <p class="section-sub">A glimpse of editorial moments—perfume, wood, texture, and light.</p>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- First 3 always visible -->
+      <div class="gallery-item" data-index="0">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?auto=format&fit=crop&w=800&q=80" alt="Fragrance Studio" loading="lazy" />
+          <div class="gallery-hover">
+            <strong>Fragrance Studio</strong>
+            <span>Editorial setup · Warm tones</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="1">
+        <div class="gallery-thumb tall">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=80" alt="Wood Grain" loading="lazy" />
+          <div class="gallery-hover">
+            <strong>Wood Grain</strong>
+            <span>Hand-finished detail</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item" data-index="2">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Amber Mood" loading="lazy" />
+          <div class="gallery-hover">
+            <strong>Amber Mood</strong>
+            <span>Luxury fragrance ritual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra items (hidden by default) -->
+      <div class="gallery-item gallery-extra" data-index="3">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80" alt="Oud Notes" loading="lazy" />
+          <div class="gallery-hover">
+            <strong>Oud Notes</strong>
+            <span>Signature blend showcase</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-extra" data-index="4">
+        <div class="gallery-thumb tall">
+          <img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=800&q=80" alt="Timber Glow" loading="lazy" />
+          <div class="gallery-hover">
+            <strong>Timber Glow</strong>
+            <span>Natural texture lighting</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-extra" data-index="5">
+        <div class="gallery-thumb">
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80" alt="Gold Finish" loading="lazy" />
+          <div class="gallery-hover">
+            <strong>Gold Finish</strong>
+            <span>Luxury editorial palette</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all-wrap">
+      <button class="btn btn-outline view-all-btn" id="viewAllBtn" onclick="toggleGallery()">
+        <i class="fa-solid fa-grid-2" id="viewAllIcon"></i>
+        <span id="viewAllText">View All Photos</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-tag" style="text-align:center">What They Say</div>
+    <h2 class="section-title">Customer Testimonials</h2>
+    <p class="section-sub">Loved for the details—crafted to feel personal.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="stars">★★★★★</div>
+        <p>"The fragrance is luxurious and the wooden pieces look truly handcrafted. Everything feels premium."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <strong>Ananya Sharma</strong>
+            <span>Bangalore</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card featured">
+        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="stars">★★★★★</div>
+        <p>"Great packaging, beautiful textures, and the scent lingers longer than expected. Highly recommended."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">K</div>
+          <div>
+            <strong>Kabir Mehta</strong>
+            <span>Delhi</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="stars">★★★★★</div>
+        <p>"A perfect mix of modern elegance and natural warmth. My space feels calmer every day."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">M</div>
+          <div>
+            <strong>Meera Nair</strong>
+            <span>Mumbai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="contact">
+  <div class="wrap">
+    <div class="newsletter">
+      <div class="newsletter-text">
+        <div class="section-tag">Stay Updated</div>
+        <h2>Get Exclusive Drops</h2>
+        <p>Get exclusive drops, editorial stories, and early access to limited wooden collections.</p>
+        <div class="newsletter-perks">
+          <div class="perk"><i class="fa-solid fa-check"></i> Early access to new arrivals</div>
+          <div class="perk"><i class="fa-solid fa-check"></i> Members-only discounts</div>
+          <div class="perk"><i class="fa-solid fa-check"></i> No spam. Unsubscribe anytime.</div>
+        </div>
+      </div>
+      <div class="newsletter-form-wrap">
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showSubscribed(this);">
+          <div class="form-group">
+            <label for="nlName">Your Name</label>
+            <input type="text" id="nlName" placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label for="nlEmail">Email Address</label>
+            <input type="email" id="nlEmail" placeholder="Enter your email" required />
+          </div>
+          <button class="btn btn-full" type="submit">
+            Subscribe Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">LUXWOOD</div>
+        <p>Crafted luxury for modern living—premium perfumes and handcrafted wooden collections designed to elevate your space.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <a href="#perfumes">Perfumes</a>
+        <a href="#wooden">Wood Decor</a>
+        <a href="#portfolio">Gallery</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns</a>
+        <a href="#">Track Order</a>
+        <a href="#">Contact Us</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#story">Our Story</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 LUXWOOD. All rights reserved.</div>
+      <div class="footer-badges">
+        <span><i class="fa-solid fa-shield-halved"></i> Secure Payments</span>
+        <span><i class="fa-solid fa-truck-fast"></i> Free Shipping ₹999+</span>
+        <span><i class="fa-solid fa-rotate-left"></i> Easy Returns</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="index.js"></script>
+</body>
+</html>
